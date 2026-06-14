@@ -10,6 +10,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import Footer from '@/components/Footer';
 import MagnetButton from '@/components/MagnetButton';
 import TracingBeamDemo from '@/components/tracing-beam-demo';
+import SkillsSection from '@/components/SkillsSection';
 import { articles } from '@/data/article';
 import { usePreloader } from '@/components/Preloader';
 import { usePathname } from 'next/navigation';
@@ -197,7 +198,7 @@ export default function Home() {
                   className="w-full h-full flex items-end justify-end pointer-events-auto"
                 >
                   <Image
-                    src="/image/self.png"
+                    src="/image/self.webp"
                     alt="Keimal Reyyan"
                     width={500}
                     height={750}
@@ -270,6 +271,9 @@ export default function Home() {
 
           </section>
 
+          {/* Skills Section */}
+          <SkillsSection />
+
           {/* Work Experience Section with Tracing Beam */}
           <section id="experience" className="relative w-full bg-background text-foreground px-8 md:px-24 py-20 z-20 transition-colors duration-500 border-t border-foreground/5">
             <div className="max-w-6xl mx-auto w-full mb-16">
@@ -302,6 +306,7 @@ interface HoverLinkProps {
 
 const HoverLink = ({ heading, imgSrc, subheading, href }: HoverLinkProps) => {
   const ref = useRef<HTMLAnchorElement | null>(null);
+  const { navigateTo } = usePreloader();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -336,9 +341,14 @@ const HoverLink = ({ heading, imgSrc, subheading, href }: HoverLinkProps) => {
       href={href}
       ref={ref}
       onMouseMove={handleMouseMove}
+      onClick={(e) => {
+        e.preventDefault();
+        navigateTo(href);
+      }}
       initial="initial"
       whileHover="whileHover"
-      className="group relative flex items-center justify-between border-b-2 border-foreground/10 py-6 transition-colors duration-500 hover:border-foreground md:py-10"
+      className="cursor-target group relative flex items-center justify-between border-b-2 border-foreground/10 py-6 transition-colors duration-500 hover:border-foreground md:py-10"
+      data-cursor-text="VIEW"
     >
       <div>
         <motion.span
@@ -427,7 +437,7 @@ export const HoverImageLinks = () => {
             heading={project.title}
             subheading={project.description}
             imgSrc={project.image}
-            href={project.link}
+            href={`/article/${project.slug}`}
           />
         ))}
       </div>

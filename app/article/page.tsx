@@ -11,6 +11,7 @@ import { twMerge } from "tailwind-merge";
 import ThemeToggle from "@/components/ThemeToggle";
 import { usePreloader } from "@/components/Preloader";
 import { usePathname } from "next/navigation";
+import ParallaxImage from "@/components/ui/ParallaxImage";
 
 // Helper function to get mock location for Dennis Snellenberg layout
 const getLocation = (slug: string) => {
@@ -51,6 +52,7 @@ interface TableHoverRowProps {
 
 const TableHoverRow = ({ title, location, services, year, imgSrc, href }: TableHoverRowProps) => {
   const ref = useRef<HTMLTableRowElement | null>(null);
+  const { navigateTo } = usePreloader();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -71,8 +73,9 @@ const TableHoverRow = ({ title, location, services, year, imgSrc, href }: TableH
       onMouseMove={handleMouseMove}
       initial="initial"
       whileHover="whileHover"
-      onClick={() => window.open(href, "_blank", "noopener,noreferrer")}
-      className="relative border-b border-foreground/10 hover:border-foreground transition-colors group cursor-pointer"
+      onClick={() => navigateTo(href)}
+      className="cursor-target relative border-b border-foreground/10 hover:border-foreground transition-colors group cursor-pointer"
+      data-cursor-text="VIEW"
     >
       <td className="py-8 text-xl md:text-2xl lg:text-3xl font-light text-foreground pr-4 relative">
         <span className="flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-300">
@@ -310,7 +313,7 @@ export default function ArticlePage() {
                       services={project.techStack.join(" & ")}
                       year={new Date(project.createdAt).getFullYear().toString()}
                       imgSrc={project.image}
-                      href={project.link}
+                      href={`/article/${project.slug}`}
                     />
                   ))}
                 </tbody>
@@ -340,11 +343,22 @@ export default function ArticlePage() {
 
                       <div className="text-sm md:text-base text-foreground/80 dark:text-foreground/70">
                         {project.image && (
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            className="rounded-lg mb-6 object-cover w-full max-h-[360px] shadow-md border border-foreground/5"
-                          />
+                          <a 
+                            href={`/article/${project.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              navigateTo(`/article/${project.slug}`);
+                            }}
+                            className="cursor-target block rounded-lg mb-6 overflow-hidden w-full h-[260px] md:h-[320px] shadow-md border border-foreground/5"
+                            data-cursor-text="VIEW"
+                          >
+                            <ParallaxImage
+                              src={project.image}
+                              alt={project.title}
+                              className="w-full h-full"
+                              imageClassName="w-full h-full"
+                            />
+                          </a>
                         )}
                         <p className="mb-4 leading-relaxed font-sans font-light">
                           {project.longDescription}
@@ -362,14 +376,12 @@ export default function ArticlePage() {
                           ))}
                         </div>
 
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm font-sans font-medium text-primary hover:underline cursor-pointer"
+                        <button
+                          onClick={() => navigateTo(`/article/${project.slug}`)}
+                          className="inline-flex items-center gap-1 text-sm font-sans font-medium text-primary hover:underline cursor-pointer bg-transparent border-none p-0 focus:outline-none"
                         >
-                          Visit Live Site <FiArrowUpRight />
-                        </a>
+                          Read Case Study <FiArrowUpRight />
+                        </button>
                       </div>
                     </div>
                   ))}

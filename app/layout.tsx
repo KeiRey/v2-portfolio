@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import Preloader from "@/components/Preloader";
 import LenisProvider from "@/components/LenisProvider";
 import GradualBlur from "@/components/GradualBlur";
+import TargetCursor from "@/components/ui/TargetCursor";
 import "./globals.css";
 
 const neueMontreal = localFont({
@@ -130,7 +131,7 @@ export default function RootLayout({
       "Freelance Frontend Engineer specializing in building modern, responsive, and high-performing digital experiences.",
     url: "https://keimalcase.my.id",
     email: "reyyankeimal1@gmail.com",
-    image: "https://keimalcase.my.id/image/self.png",
+    image: "https://keimalcase.my.id/image/self.webp",
     sameAs: [
       "https://www.linkedin.com/in/keimalreyyan/",
       "https://github.com/keimalcase",
@@ -166,7 +167,12 @@ export default function RootLayout({
         <ThemeProvider>
           <LenisProvider>
             <Preloader>
-
+              <TargetCursor 
+                spinDuration={2}
+                hideDefaultCursor={true}
+                parallaxOn={true}
+                targetSelector=".cursor-target"
+              />
               {children}
               <GradualBlur
                 target="page"

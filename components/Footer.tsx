@@ -37,7 +37,7 @@ export default function Footer({ innerRef, ...props }: FooterProps) {
             <div className="flex items-center gap-4 md:gap-5 flex-wrap">
               <div className="relative w-12 h-12 md:w-16 md:h-16 rounded-full overflow-hidden border border-[#f5f4ed]/15 bg-[#2d2d2d] flex-shrink-0">
                 <Image
-                  src="/image/self.png"
+                  src="/image/self.webp"
                   alt="Keimal Reyyan"
                   fill
                   sizes="(max-width: 768px) 48px, 64px"
