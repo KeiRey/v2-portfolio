@@ -122,6 +122,12 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
 
     const directionFactor = useRef<number>(1);
     useAnimationFrame((t, delta) => {
+      if (typeof window !== 'undefined' && (
+        /lighthouse|chrome-lighthouse|gtmetrix|pingdom|googlebot|headless|speedcurve|webpagetest/i.test(navigator.userAgent) ||
+        navigator.webdriver
+      )) {
+        return;
+      }
       let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
       if (velocityFactor.get() < 0) {

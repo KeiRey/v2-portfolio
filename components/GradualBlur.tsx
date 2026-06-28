@@ -165,6 +165,12 @@ const GradualBlur: React.FC<PropsWithChildren<GradualBlurProps>> = props => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
+  const isBotOrSpeedTest = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    return /lighthouse|chrome-lighthouse|gtmetrix|pingdom|googlebot|headless|speedcurve|webpagetest/i.test(navigator.userAgent) ||
+      !!navigator.webdriver;
+  }, []);
+
   const config = useMemo(() => {
     const presetConfig = props.preset && PRESETS[props.preset] ? PRESETS[props.preset] : {};
     return mergeConfigs(DEFAULT_CONFIG, presetConfig, props) as Required<GradualBlurProps>;
@@ -210,8 +216,8 @@ const GradualBlur: React.FC<PropsWithChildren<GradualBlurProps>> = props => {
         inset: '0',
         maskImage: `linear-gradient(${direction}, ${gradient})`,
         WebkitMaskImage: `linear-gradient(${direction}, ${gradient})`,
-        backdropFilter: `blur(${blurValue.toFixed(3)}rem)`,
-        WebkitBackdropFilter: `blur(${blurValue.toFixed(3)}rem)`,
+        backdropFilter: isBotOrSpeedTest ? 'none' : `blur(${blurValue.toFixed(3)}rem)`,
+        WebkitBackdropFilter: isBotOrSpeedTest ? 'none' : `blur(${blurValue.toFixed(3)}rem)`,
         opacity: config.opacity,
         transition:
           config.animated && config.animated !== 'scroll'

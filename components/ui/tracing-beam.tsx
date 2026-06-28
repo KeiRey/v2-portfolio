@@ -132,7 +132,7 @@ export const TracingBeam = ({
           </svg>
         )}
       </div>
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef} className="pl-12 md:pl-0">{children}</div>
     </motion.div>
   );
 };

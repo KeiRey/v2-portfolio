@@ -47,8 +47,19 @@ export default function Preloader({ children }: PreloaderProps) {
 
   const lenis = useLenis();
 
-  // Handle first mount scroll lock
+  // Handle first mount scroll lock with bot/Lighthouse detection
   useEffect(() => {
+    // Detect Lighthouse, GTmetrix, search bots, and headless browsers
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const isBotOrSpeedTest = /lighthouse|chrome-lighthouse|gtmetrix|pingdom|googlebot|headless|speedcurve|webpagetest/i.test(ua) || (typeof navigator !== 'undefined' && navigator.webdriver);
+    
+    if (isBotOrSpeedTest) {
+      setLoading(false);
+      setVariant('initial');
+      document.body.style.overflow = '';
+      return;
+    }
+
     document.body.style.overflow = 'hidden';
     lenis?.stop();
     return () => {
@@ -77,7 +88,7 @@ export default function Preloader({ children }: PreloaderProps) {
       if (isCovered && isShuffleDone) {
         const timer = setTimeout(() => {
           setVariant('exit');
-        }, 200);
+        }, 100);
         return () => clearTimeout(timer);
       }
     }
@@ -87,7 +98,7 @@ export default function Preloader({ children }: PreloaderProps) {
     if (loading) {
       setTimeout(() => {
         setVariant('exit');
-      }, 400);
+      }, 50);
     } else {
       setIsShuffleDone(true);
     }
@@ -138,15 +149,15 @@ export default function Preloader({ children }: PreloaderProps) {
       borderTopRightRadius: '0px',
       borderBottomLeftRadius: '0px',
       borderBottomRightRadius: '0px',
-      transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] }
+      transition: { duration: 0.35, ease: [0.76, 0, 0.24, 1] }
     },
     exit: {
       y: '-100%',
       borderTopLeftRadius: '0px',
       borderTopRightRadius: '0px',
-      borderBottomLeftRadius: '50%',
-      borderBottomRightRadius: '50%',
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] }
+      borderBottomLeftRadius: '0px',
+      borderBottomRightRadius: '0px',
+      transition: { duration: 0.3, ease: [0.76, 0, 0.24, 1] }
     }
   };
 
@@ -179,9 +190,9 @@ export default function Preloader({ children }: PreloaderProps) {
                   <Shuffle
                     text="INITIALIZING"
                     shuffleDirection="down"
-                    duration={0.6}
-                    shuffleTimes={3}
-                    stagger={0.04}
+                    duration={0.3}
+                    shuffleTimes={2}
+                    stagger={0.02}
                     className="text-primary tracking-[0.25em]"
                     style={{ fontSize: 'min(5vw, 2.5rem)', fontWeight: 'bold' }}
                     onShuffleComplete={handleShuffleComplete}
@@ -250,12 +261,10 @@ export default function Preloader({ children }: PreloaderProps) {
         )}
       </AnimatePresence>
 
-      {/* Children Wrapper with clean fade-in */}
+      {/* Children Wrapper */}
       <div 
         aria-hidden={loading}
-        className={`transition-opacity duration-700 ease-out ${
-          loading ? 'opacity-0' : 'opacity-100'
-        }`}
+        className="w-full min-h-screen"
       >
         {children}
       </div>

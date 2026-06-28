@@ -3,7 +3,9 @@
 import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
-import { FiArrowLeft, FiArrowUpRight, FiList, FiLayers } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiList, FiLayers, FiSearch } from "react-icons/fi";
+import { triggerCommandPalette } from "@/components/CommandPalette";
+import { triggerSidebarMenu } from "@/components/SidebarMenu";
 import { articles } from "@/data/article";
 import { TracingBeam } from "@/components/ui/tracing-beam";
 import { calsans } from "@/fonts/calsans";
@@ -77,7 +79,7 @@ const TableHoverRow = ({ title, location, services, year, imgSrc, href }: TableH
       className="cursor-target relative border-b border-foreground/10 hover:border-foreground transition-colors group cursor-pointer"
       data-cursor-text="VIEW"
     >
-      <td className="py-8 text-xl md:text-2xl lg:text-3xl font-light text-foreground pr-4 relative">
+      <td className="py-5 md:py-8 text-xl md:text-2xl lg:text-3xl font-light text-foreground pr-4 relative">
         <span className="flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-300">
           {title}
           <FiArrowUpRight className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-primary" />
@@ -103,13 +105,13 @@ const TableHoverRow = ({ title, location, services, year, imgSrc, href }: TableH
           />
         </div>
       </td>
-      <td className="py-8 text-muted hidden md:table-cell pr-4 font-light text-base md:text-lg">
+      <td className="py-5 md:py-8 text-muted hidden md:table-cell pr-4 font-light text-base md:text-lg">
         {location}
       </td>
-      <td className="py-8 text-muted hidden sm:table-cell pr-4 font-light text-base md:text-lg">
+      <td className="py-5 md:py-8 text-muted hidden sm:table-cell pr-4 font-light text-base md:text-lg">
         {services}
       </td>
-      <td className="py-8 text-foreground text-right font-mono font-light text-base md:text-lg">
+      <td className="py-5 md:py-8 text-foreground text-right font-mono font-light text-base md:text-lg">
         {year}
       </td>
     </motion.tr>
@@ -144,11 +146,11 @@ export default function ArticlePage() {
           >
             © Keimalcase
           </div>
-          <nav className="flex items-center gap-6 md:gap-8 font-mono text-xs md:text-sm uppercase tracking-wider">
+          <nav className="flex items-center gap-3 md:gap-8 font-mono text-xs md:text-sm uppercase tracking-wider">
             <button
               onClick={() => navigateTo('/')}
               className={twMerge(
-                "flex items-center transition-colors cursor-pointer",
+                "hidden md:flex items-center transition-colors cursor-pointer",
                 pathname === '/'
                   ? "text-primary font-medium"
                   : "text-foreground/60 hover:text-foreground"
@@ -162,7 +164,7 @@ export default function ArticlePage() {
             <button
               onClick={() => navigateTo('/article')}
               className={twMerge(
-                "flex items-center transition-colors cursor-pointer",
+                "hidden md:flex items-center transition-colors cursor-pointer",
                 pathname === '/article'
                   ? "text-primary font-medium"
                   : "text-foreground/60 hover:text-foreground"
@@ -176,7 +178,7 @@ export default function ArticlePage() {
             <button
               onClick={() => navigateTo('/contact')}
               className={twMerge(
-                "flex items-center transition-colors cursor-pointer",
+                "hidden md:flex items-center transition-colors cursor-pointer",
                 pathname === '/contact'
                   ? "text-primary font-medium"
                   : "text-foreground/60 hover:text-foreground"
@@ -187,9 +189,30 @@ export default function ArticlePage() {
               )}
               Contact
             </button>
+            <button
+              onClick={triggerCommandPalette}
+              className="cursor-target relative px-3 py-1.5 bg-secondary/15 hover:bg-secondary/30 rounded-full flex items-center gap-1.5 border border-foreground/5 hover:scale-105 transition-transform text-foreground focus:outline-none cursor-pointer font-mono text-[10px] uppercase tracking-wider"
+              title="Open Command Palette (Cmd+K)"
+              data-cursor-text="SEARCH"
+            >
+              <FiSearch className="text-xs text-foreground/75" />
+              <span className="opacity-60 hidden sm:inline">⌘K</span>
+            </button>
             <div className="relative w-8 h-8 bg-secondary/15 hover:bg-secondary/30 rounded-full flex items-center justify-center border border-foreground/5 hover:scale-105 transition-transform">
               <ThemeToggle className="w-full h-full flex items-center justify-center text-foreground focus:outline-none cursor-pointer" />
             </div>
+            <button
+              onClick={triggerSidebarMenu}
+              className="flex md:hidden w-8 h-8 bg-secondary/15 hover:bg-secondary/30 rounded-full items-center justify-center border border-foreground/5 hover:scale-105 transition-transform text-foreground focus:outline-none cursor-pointer"
+              title="Open Navigation Menu"
+              data-cursor-text="MENU"
+            >
+              <svg width="14" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="16" height="1.5" rx="0.75" fill="currentColor"/>
+                <rect y="4.25" width="16" height="1.5" rx="0.75" fill="currentColor"/>
+                <rect y="8.5" width="16" height="1.5" rx="0.75" fill="currentColor"/>
+              </svg>
+            </button>
           </nav>
         </header>
 
@@ -199,7 +222,7 @@ export default function ArticlePage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="text-4xl md:text-7xl lg:text-8xl font-sans font-light leading-none tracking-tight max-w-5xl"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-sans font-light leading-[1.1] md:leading-none tracking-tight max-w-5xl"
           >
             Creating next level digital products
           </motion.h1>

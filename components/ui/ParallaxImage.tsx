@@ -16,6 +16,7 @@ export const ParallaxImage: React.FC<ParallaxImageProps> = ({
   parallaxSpeed = 8,
   src,
   alt,
+  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
   ...props
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -54,6 +55,7 @@ export const ParallaxImage: React.FC<ParallaxImageProps> = ({
           alt={alt}
           fill
           className={`object-cover ${imageClassName}`}
+          sizes={sizes}
           {...props}
         />
       </motion.div>

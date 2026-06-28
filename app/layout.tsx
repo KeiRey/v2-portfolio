@@ -5,6 +5,8 @@ import Preloader from "@/components/Preloader";
 import LenisProvider from "@/components/LenisProvider";
 import GradualBlur from "@/components/GradualBlur";
 import TargetCursor from "@/components/ui/TargetCursor";
+import SidebarMenu from "@/components/SidebarMenu";
+import CommandPalette from "@/components/CommandPalette";
 import "./globals.css";
 
 const neueMontreal = localFont({
@@ -173,6 +175,8 @@ export default function RootLayout({
                 parallaxOn={true}
                 targetSelector=".cursor-target"
               />
+              <CommandPalette />
+              <SidebarMenu />
               {children}
               <GradualBlur
                 target="page"

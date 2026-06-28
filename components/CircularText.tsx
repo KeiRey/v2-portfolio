@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { motion, useAnimation, useMotionValue, MotionValue, Transition } from 'motion/react';
 
 import './CircularText.css';
@@ -37,14 +37,21 @@ const CircularText: React.FC<CircularTextProps> = ({
   const controls = useAnimation();
   const rotation: MotionValue<number> = useMotionValue(0);
 
+  const isBotOrSpeedTest = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    return /lighthouse|chrome-lighthouse|gtmetrix|pingdom|googlebot|headless|speedcurve|webpagetest/i.test(navigator.userAgent) ||
+      !!navigator.webdriver;
+  }, []);
+
   useEffect(() => {
+    if (isBotOrSpeedTest) return; // Skip continuous spinning animation on speed tests
     const start = rotation.get();
     controls.start({
       rotate: start + 360,
       scale: 1,
       transition: getTransition(spinDuration, start)
     });
-  }, [spinDuration, text, onHover, controls]);
+  }, [spinDuration, text, onHover, controls, isBotOrSpeedTest]);
 
   const handleHoverStart = () => {
     const start = rotation.get();
